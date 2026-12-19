@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseTube — YouTube MP4 & MP3 Downloader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M9.5 7.5L16.5 12L9.5 16.5V7.5Z" fill="currentColor"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">PulseTube</h1>
+          <p class="brand-subtitle">MP4 &amp; MP3 Direct Browser Downloader</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="status-pill" id="engineStatus" title="Checking media engine...">
+          <span class="dot"></span>
+          <span>Checking…</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main View -->
+    <main class="main-content">
+      <div class="hero-card glass">
+        <div class="hero-header">
+          <div>
+            <h2>Download YouTube videos or audio</h2>
+            <p class="muted">Pick your format and resolution, then downloads go straight to your browser's download manager.</p>
+          </div>
+          <div class="mode-switch" role="group" aria-label="Input mode">
+            <button class="mode-btn active" data-mode="single">Single / Playlist</button>
+            <button class="mode-btn" data-mode="batch">Batch URLs</button>
+          </div>
+        </div>
+
+        <!-- Single / Playlist Form -->
+        <form id="singleForm" class="url-form">
+          <div class="input-wrapper">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/>
+              <path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/>
+            </svg>
+            <input
+              type="url"
+              id="urlInput"
+              placeholder="https://www.youtube.com/watch?v=... or playlist link"
+              autocomplete="off"
+              spellcheck="false"
+              required
+            />
+            <button type="button" class="icon-btn" id="pasteBtn" title="Paste from clipboard">Paste</button>
+            <button type="button" class="icon-btn hidden" id="clearUrlBtn" title="Clear URL">✕</button>
+          </div>
+          <button type="submit" class="btn btn-primary" id="fetchBtn">
+            <span class="btn-label">Fetch Info</span>
+            <span class="spinner hidden"></span>
+          </button>
+        </form>
+
+        <!-- Batch Form -->
+        <form id="batchForm" class="batch-form hidden">
+          <textarea
+            id="batchUrlsInput"
+            rows="4"
+            placeholder="Paste one YouTube URL per line…&#10;https://www.youtube.com/watch?v=...&#10;https://youtu.be/..."
+            spellcheck="false"
+          ></textarea>
+          <div class="batch-form-footer">
+            <span class="muted small" id="batchLineCount">0 URLs detected</span>
+            <div class="btn-row">
+              <button type="button" class="btn btn-ghost btn-sm" id="clearBatchBtn">Clear</button>
+              <button type="submit" class="btn btn-primary" id="fetchBatchBtn">
+                <span class="btn-label">Load All URLs</span>
+                <span class="spinner hidden"></span>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <div id="fetchError" class="alert alert-error hidden"></div>
+      </div>
+
+      <!-- Preview Area -->
+      <div id="previewArea" class="preview-area"></div>
+    </main>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

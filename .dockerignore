@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+downloads/
+*.zip
+*.mp4
+*.mp3
+.git/
+.vscode/
+.idea/
+cookies.txt
+.env

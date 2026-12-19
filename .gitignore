@@ -1,0 +1,28 @@
+# Python virtual environment
+.venv/
+venv/
+env/
+
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Temporary / output files
+downloads/
+*.zip
+*.part
+*.ytdl
+*.mp4
+*.mp3
+
+# Secrets & cookies
+.env
+cookies.txt
+*.cookies
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

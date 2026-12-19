@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: pulsetube
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: RANGE_WORKERS
+        value: "4"
+      - key: INFO_CACHE_MAX_ITEMS
+        value: "20"
