@@ -1,11 +1,12 @@
 from __future__ import annotations
 
 import asyncio
+import os
 import shutil
 from typing import Literal, Optional
 
 from fastapi import FastAPI, HTTPException, Query
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse, PlainTextResponse, Response
 from fastapi.staticfiles import StaticFiles
 from starlette.background import BackgroundTask
 
@@ -28,14 +29,41 @@ from app.schemas import (
 )
 
 STATIC_DIR = BASE_DIR / "static"
+SITE_URL = os.getenv("SITE_URL", "https://youtube-downloader-oya3.onrender.com").rstrip("/")
 
-app = FastAPI(title="PulseTube — YouTube Downloader", version="2.1.0")
+app = FastAPI(title="SV YouTube Download — Sanjay YouTube", version="2.1.0")
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 
 @app.get("/", response_class=HTMLResponse)
 async def index() -> HTMLResponse:
     return HTMLResponse(content=(STATIC_DIR / "index.html").read_text(encoding="utf-8"))
+
+
+@app.get("/robots.txt", response_class=PlainTextResponse)
+async def robots_txt() -> PlainTextResponse:
+    content = (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "Disallow: /api/\n\n"
+        f"Sitemap: {SITE_URL}/sitemap.xml\n"
+    )
+    return PlainTextResponse(content=content)
+
+
+@app.get("/sitemap.xml")
+async def sitemap_xml() -> Response:
+    content = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        "  <url>\n"
+        f"    <loc>{SITE_URL}/</loc>\n"
+        "    <changefreq>weekly</changefreq>\n"
+        "    <priority>1.0</priority>\n"
+        "  </url>\n"
+        "</urlset>\n"
+    )
+    return Response(content=content, media_type="application/xml")
 
 
 @app.get("/api/health")
